@@ -70,7 +70,7 @@ snack:["طاكوس دجاج","طاكوس لحم مفروم","بيتزا صغير
 cafe:["قهوة سوداء","قهوة بالحليب","كابتشينو","شاي مغربي","عصير برتقال","عصير أفوكادو","كرواسون","كيك","ماء معدني"],
 restaurant:["طاجين دجاج","طاجين لحم","كسكس","مشويات مشكلة","سلطة مغربية","حريرة","عصير برتقال","مشروب غازي"],
 grocery:["خبز","حليب","بيض","جبن","زيت","سكر","قهوة","ماء معدني","مشروب غازي"]};
-let photos=["",""], cart={};
+let photos=["shop1.jpg","shop2.jpg"], cart={};
 function show(id){["home","owner","customer","delivery"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id));
 if(id==="customer")renderShop(); if(id==="delivery")renderOrders();}
 function buildMenu(){const items=PRESETS[document.getElementById("shopType").value];

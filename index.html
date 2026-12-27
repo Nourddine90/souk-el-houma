@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تطبيق المحلات</title>
+<style>
+body{font-family:sans-serif;background:#f4f4f4;margin:0;padding:16px;color:#222}
+.card{background:#fff;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #0001}
+button{background:#111;color:#fff;border:0;border-radius:10px;padding:13px 18px;font-size:16px;width:100%;margin:6px 0;cursor:pointer}
+button.alt{background:#e8e8e8;color:#111}
+input,select{width:100%;padding:11px;margin:5px 0;border:1px solid #ccc;border-radius:9px;font-size:16px;box-sizing:border-box}
+.row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #eee}
+.row .name{flex:1}.row input[type=number]{width:85px}.row input[type=checkbox]{width:22px;height:22px}
+.off{opacity:.45}.badge{background:#c0392b;color:#fff;border-radius:8px;padding:2px 8px;font-size:13px}
+img.photo{width:100%;height:180px;object-fit:cover;border-radius:12px}
+.hidden{display:none}h2{margin:6px 0}.total{font-size:20px;font-weight:bold;text-align:center}
+</style>
+</head>
+<body>
+
+<div id="home" class="card">
+<h2>من أنت؟</h2>
+<button onclick="show('customer')">🛍️ زبون، أريد أن أطلب</button>
+<button onclick="show('owner')">🏪 صاحب محل</button>
+<button onclick="show('delivery')">🛵 صاحب توصيل</button>
+</div>
+
+<div id="owner" class="card hidden">
+<h2>تسجيل صاحب المحل</h2>
+<input id="oName" placeholder="اسمك">
+<input id="oPhone" placeholder="رقم واتساب المحل، مثال 212711366556">
+<input id="shopName" placeholder="اسم المحل">
+<input id="shopAddr" placeholder="العنوان أو الحي">
+<label>صنف المحل</label>
+<select id="shopType" onchange="buildMenu()">
+<option value="snack">سناك</option><option value="cafe">مقهى</option>
+<option value="restaurant">مطعم</option><option value="grocery">بقالة</option>
+</select>
+<label>صورة المحل الأولى</label><input type="file" accept="image/*" onchange="readPhoto(this,0)">
+<label>صورة المحل الثانية</label><input type="file" accept="image/*" onchange="readPhoto(this,1)">
+<h3>اختر ما تبيعه واكتب ثمنك</h3>
+<div id="menuEdit"></div>
+<button onclick="saveShop()">حفظ المحل ونشر صفحتي</button>
+<button class="alt" onclick="show('home')">رجوع</button>
+</div>
+
+<div id="customer" class="card hidden">
+<div id="shopView"></div>
+<div id="cartView"></div>
+<label>طريقة الاستلام</label>
+<select id="deliverMode"><option value="استلام من المحل">استلام من المحل</option><option value="توصيل">توصيل</option></select>
+<input id="custAddr" placeholder="حيك أو عنوانك إن اخترت التوصيل">
+<button onclick="sendOrder()">إرسال الطلب</button>
+<button class="alt" onclick="show('home')">رجوع</button>
+</div>
+
+<div id="delivery" class="card hidden">
+<h2>تسجيل صاحب التوصيل</h2>
+<input id="dName" placeholder="اسمك">
+<input id="dPhone" placeholder="رقم هاتفك">
+<button onclick="saveDriver()">تسجيل وعرض الطلبات</button>
+<div id="ordersView"></div>
+<button class="alt" onclick="show('home')">رجوع</button>
+</div>
+
+<script>
+const PRESETS={
+snack:["طاكوس دجاج","طاكوس لحم مفروم","بيتزا صغيرة","بيتزا كبيرة","سندويش دجاج","بانيني","بطاطس مقلية","عصير برتقال","عصير أفوكادو","مشروب غازي"],
+cafe:["قهوة سوداء","قهوة بالحليب","كابتشينو","شاي مغربي","عصير برتقال","عصير أفوكادو","كرواسون","كيك","ماء معدني"],
+restaurant:["طاجين دجاج","طاجين لحم","كسكس","مشويات مشكلة","سلطة مغربية","حريرة","عصير برتقال","مشروب غازي"],
+grocery:["خبز","حليب","بيض","جبن","زيت","سكر","قهوة","ماء معدني","مشروب غازي"]};
+let photos=["",""], cart={};
+function show(id){["home","owner","customer","delivery"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id));
+if(id==="customer")renderShop(); if(id==="delivery")renderOrders();}
+function buildMenu(){const items=PRESETS[document.getElementById("shopType").value];
+document.getElementById("menuEdit").innerHTML=items.map((n,i)=>
+`<div class="row"><input type="checkbox" id="sell${i}" checked>
+<span class="name">${n}</span>
+<input type="number" id="price${i}" placeholder="الثمن">
+<label><input type="checkbox" id="avail${i}" checked> متوفر</label></div>`).join("");}
+function readPhoto(input,i){const f=input.files[0];if(!f)return;const r=new FileReader();
+r.onload=e=>photos[i]=e.target.result;r.readAsDataURL(f);}
+function saveShop(){const type=document.getElementById("shopType").value;
+const menu=PRESETS[type].map((n,i)=>({name:n,sell:document.getElementById("sell"+i).checked,
+price:+document.getElementById("price"+i).value||0,avail:document.getElementById("avail"+i).checked}))
+.filter(x=>x.sell&&x.price>0);
+if(!menu.length)return alert("اختر صنفًا واحدًا على الأقل واكتب ثمنه");
+const shop={owner:document.getElementById("oName").value,phone:document.getElementById("oPhone").value.replace(/\D/g,""),
+name:document.getElementById("shopName").value||"محلي",addr:document.getElementById("shopAddr").value,type,menu,photos};
+try{localStorage.setItem("shop",JSON.stringify(shop))}catch(e){localStorage.setItem("shop",JSON.stringify({...shop,photos:["",""]}))}
+alert("تم حفظ محلك. الآن ادخل كباب زبون وسترى صفحتك");show("customer");}
+function getShop(){return JSON.parse(localStorage.getItem("shop")||"null")}
+function renderShop(){const s=getShop(),v=document.getElementById("shopView");cart={};
+if(!s){v.innerHTML="<h2>لا يوجد محل مسجل بعد</h2><p>ادخل أولًا كباب صاحب محل وسجل محلك.</p>";return}
+v.innerHTML=(s.photos[0]?`<img class="photo" src="${s.photos[0]}">`:"")+
+`<h2>${s.name}</h2><p>${s.addr}</p>`+s.menu.map((m,i)=>
+`<div class="row ${m.avail?"":"off"}"><span class="name">${m.name} ${m.avail?"":'<span class="badge">غير متوفر الآن</span>'}</span>
+<b>${m.price} درهم</b>${m.avail?`<button style="width:auto" onclick="add(${i})">+</button><span id="q${i}">0</span>`:""}</div>`).join("");
+renderCart();}
+function add(i){cart[i]=(cart[i]||0)+1;document.getElementById("q"+i).textContent=cart[i];renderCart();}
+function renderCart(){const s=getShop();if(!s)return;let total=0,lines=[];
+Object.keys(cart).forEach(i=>{const m=s.menu[i];total+=m.price*cart[i];lines.push(`${m.name} x${cart[i]} = ${m.price*cart[i]} درهم`)});
+document.getElementById("cartView").innerHTML=lines.length?
+`<div class="card">${lines.join("<br>")}<div class="total">المجموع: ${total} درهم</div></div>`:"";
+window._order={lines,total};}
+function sendOrder(){const s=getShop();if(!s||!window._order.lines.length)return alert("اختر صنفًا أولًا");
+const mode=document.getElementById("deliverMode").value,addr=document.getElementById("custAddr").value;
+const text=`طلب جديد من ${s.name}:\n${window._order.lines.join("\n")}\nالمجموع: ${window._order.total} درهم\n${mode}${addr?" - "+addr:""}`;
+if(mode==="توصيل"){const orders=JSON.parse(localStorage.getItem("orders")||"[]");
+orders.push({shop:s.name,total:window._order.total,addr,status:"ينتظر موصلًا"});
+localStorage.setItem("orders",JSON.stringify(orders));}
+window.open("https://wa.me/"+s.phone+"?text="+encodeURIComponent(text),"_blank");}
+function saveDriver(){localStorage.setItem("driver",JSON.stringify({name:document.getElementById("dName").value,phone:document.getElementById("dPhone").value}));renderOrders();}
+function renderOrders(){const orders=JSON.parse(localStorage.getItem("orders")||"[]");
+document.getElementById("ordersView").innerHTML=orders.length?orders.map((o,i)=>
+`<div class="card"><b>${o.shop}</b><br>المجموع: ${o.total} درهم<br>الحي: ${o.addr||"-"}<br>الحالة: ${o.status}
+${o.status==="ينتظر موصلًا"?`<button onclick="takeOrder(${i})">أنا آخذه</button>`:""}</div>`).join("")
+:"<p>لا توجد طلبات توصيل الآن.</p>";}
+function takeOrder(i){const orders=JSON.parse(localStorage.getItem("orders")||"[]");
+const d=JSON.parse(localStorage.getItem("driver")||"{}");
+orders[i].status="مع الموصل "+(d.name||"")+" "+(d.phone||"");
+localStorage.setItem("orders",JSON.stringify(orders));renderOrders();}
+buildMenu();
+</script>
+</body>
+</html>

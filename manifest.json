@@ -1,0 +1,13 @@
+{
+  "name": "سوق الحومة | Souk El Houma",
+  "short_name": "سوق الحومة",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbfcff",
+  "theme_color": "#2b3aa8",
+  "icons": [
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable"}
+  ]
+}

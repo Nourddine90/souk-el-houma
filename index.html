@@ -114,15 +114,16 @@ async function upload(id,old){
   if(r.error)throw r.error;
   return db.storage.from("photos").getPublicUrl(path).data.publicUrl;
 }
+const link=id=>{const v=$(id).value.trim();return /^https:\/\//.test(v)?v:""};
 async function saveShop(btn){
   const t=T[lang];
   const items=$("l").value.split("\n").map(x=>x.split("=").map(y=>y.trim())).filter(x=>x[0]&&+x[1]>0).map(x=>[x[0],+x[1]]);
   const s={name:$("n").value.trim(),phone:tel($("p").value),cat:+$("c").value,items};
-  if(!s.name||s.phone.length!=12||!items.length||!($("f1").files[0]||mine)||!($("f2").files[0]||mine))return alert(t.bad);
+  if(!s.name||s.phone.length!=12||!items.length||!($("f1").files[0]||link("u1")||mine)||!($("f2").files[0]||link("u2")||mine))return alert(t.bad);
   btn.disabled=true;btn.textContent=t.wait;
   try{
-    s.front_url=await upload("f1",mine?.front_url);
-    s.inside_url=await upload("f2",mine?.inside_url);
+    s.front_url=link("u1")||await upload("f1",mine?.front_url);
+    s.inside_url=link("u2")||await upload("f2",mine?.inside_url);
     const r=mine?await db.from("shops").update(s).eq("owner",me.id):await db.from("shops").insert(s);
     if(r.error)throw r.error;
     go("shop");
@@ -148,7 +149,7 @@ function render(){
       field("n",t.name,s.name)+field("p",t.phone,s.phone)+
       `<label>${t.cat}<select id="c">${t.cats.map((c,i)=>`<option value="${i}" ${s.cat==i?"selected":""}>${c}</option>`).join("")}</select></label>
       <label>${t.prods}<textarea id="l" rows="6">${esc(s.items.map(i=>i[0]+" = "+i[1]).join("\n"))}</textarea></label>
-      <label>${t.front}<input id="f1" type="file" accept="image/*" onchange="preview(this)"></label><div id="f1v"></div><label>${t.inside}<input id="f2" type="file" accept="image/*" onchange="preview(this)"></label><div id="f2v"></div>
+      <label>${t.front}<input id="f1" type="file" accept="image/*" onchange="preview(this)"></label><div id="f1v"></div><input id="u1" type="url" dir="ltr" ${location.search.includes("link")?"":"hidden"} placeholder="https://…/shop1.jpg"><label>${t.inside}<input id="f2" type="file" accept="image/*" onchange="preview(this)"></label><div id="f2v"></div><input id="u2" type="url" dir="ltr" ${location.search.includes("link")?"":"hidden"} placeholder="https://…/shop2.jpg">
       <button class="go" onclick="saveShop(this)">${t.save}</button><button onclick="go('sub')">⭐ ${t.sub}</button><button onclick="logout()">${t.out}</button>`+back;
     }
   }

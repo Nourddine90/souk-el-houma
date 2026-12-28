@@ -34,21 +34,23 @@ label{display:block;margin-top:8px}
 <script>
 /* ===== ضع معلوماتك هنا ===== */
 const CONFIG={
-  owner:"ضع اسمك هنا",
-  whatsapp:"212600000000",          // رقمك بصيغة 212
-  payment:"ضع هنا طريقة الدفع (RIB أو غيرها)",
+  owner:"Nourddine Abatal",
+  whatsapp:"212711366556",
+  paypal:"https://www.paypal.me/mixnourddine",
+  usdMonth:5, usdYear:50,   // ثمن PayPal بالدولار
   month:49, year:490,
   url:"https://gbtcqsqwmocffbiofxrn.supabase.co",   // من Supabase
   key:"sb_publishable_44Mx4UKkK_tAO15HtrNQQQ_HAtq1Ifn"
 };
 /* =========================== */
 const T={
-ar:{email:"البريد الإلكتروني",pw:"كلمة السر (6 أحرف على الأقل)",login:"دخول",signup:"إنشاء حساب",out:"خروج",front:"صورة واجهة المحل",inside:"صورة ثانية (الطاولات أو السلع)",active:"محلك ظاهر حتى",expired:"انتهى اشتراكك ومحلك مخفي. اشترك ليظهر من جديد.",none:"لا توجد محلات بعد",wait:"المرجو الانتظار…",fail:"تعذر الأمر. تحقق من الاتصال والمعلومات (قد يكون الرقم مسجلاً من قبل)",title:"سوق الحومة",tag:"اطلب من محلات حومتك عبر واتساب، بلا عمولة",client:"زبون: أريد أن أطلب",shop:"صاحب محل",driver:"صاحب توصيل",sub:"اشتراك المحلات",back:"رجوع",name:"الاسم",phone:"رقم واتساب",cat:"صنف المحل",cats:["سناك","مقهى","مطعم","بقالة"],prods:"السلع: كل سطر هكذا (طاكوس = 30)",save:"حفظ المحل ونشره",copy:"نسخ رابط المحل",copied:"تم النسخ",noshop:"افتح رابط المحل الذي أرسله لك صاحبه لتطلب منه.",mine:"معاينة محلي",way:"طريقة الاستلام",pick:"استلام من المحل",del:"توصيل",addr:"العنوان",order:"إرسال الطلب",total:"المجموع",bad:"أكمل الاسم ورقماً صحيحاً وسلعة واحدة على الأقل",empty:"اختر سلعة واحدة على الأقل",zone:"الحي الذي تعمل فيه",join:"تسجيل كموصل",trial:"الشهر الأول مجاني",m:"درهم في الشهر",y:"درهم في السنة",ask:"اشترك عبر واتساب",pay:"الدفع",by:"صاحب التطبيق"},
-fr:{email:"E-mail",pw:"Mot de passe (6 caractères min.)",login:"Se connecter",signup:"Créer un compte",out:"Se déconnecter",front:"Photo de la façade",inside:"Deuxième photo (tables ou produits)",active:"Commerce visible jusqu’au",expired:"Abonnement expiré, commerce masqué. Abonnez-vous pour réapparaître.",none:"Aucun commerce pour le moment",wait:"Patientez…",fail:"Échec. Vérifiez la connexion et les informations (numéro peut-être déjà inscrit)",title:"Souk El Houma",tag:"Commandez chez les commerces du quartier via WhatsApp, sans commission",client:"Client : je veux commander",shop:"Commerçant",driver:"Livreur",sub:"Abonnement commerces",back:"Retour",name:"Nom",phone:"Numéro WhatsApp",cat:"Type de commerce",cats:["Snack","Café","Restaurant","Épicerie"],prods:"Produits : un par ligne (Tacos = 30)",save:"Enregistrer et publier",copy:"Copier le lien du commerce",copied:"Copié",noshop:"Ouvrez le lien envoyé par le commerçant pour commander.",mine:"Voir mon commerce",way:"Mode de réception",pick:"Retrait sur place",del:"Livraison",addr:"Adresse",order:"Envoyer la commande",total:"Total",bad:"Saisissez un nom, un numéro valide et au moins un produit",empty:"Choisissez au moins un produit",zone:"Votre quartier",join:"S’inscrire comme livreur",trial:"Premier mois gratuit",m:"DH par mois",y:"DH par an",ask:"S’abonner via WhatsApp",pay:"Paiement",by:"Éditeur"},
-en:{email:"Email",pw:"Password (6+ characters)",login:"Log in",signup:"Create account",out:"Log out",front:"Storefront photo",inside:"Second photo (tables or products)",active:"Shop visible until",expired:"Subscription expired, shop hidden. Subscribe to show it again.",none:"No shops yet",wait:"Please wait…",fail:"That failed. Check your connection and details (the number may already be registered)",title:"Souk El Houma",tag:"Order from neighbourhood shops on WhatsApp, with no commission",client:"Customer: I want to order",shop:"Shop owner",driver:"Delivery driver",sub:"Shop subscription",back:"Back",name:"Name",phone:"WhatsApp number",cat:"Shop type",cats:["Snack bar","Café","Restaurant","Grocery"],prods:"Products: one per line (Tacos = 30)",save:"Save and publish",copy:"Copy shop link",copied:"Copied",noshop:"Open the link the shop owner sent you to order.",mine:"Preview my shop",way:"How to receive",pick:"Pick up",del:"Delivery",addr:"Address",order:"Send order",total:"Total",bad:"Enter a name, a valid number and at least one product",empty:"Choose at least one product",zone:"Your neighbourhood",join:"Register as a driver",trial:"First month free",m:"DH per month",y:"DH per year",ask:"Subscribe on WhatsApp",pay:"Payment",by:"App owner"}
+ar:{contact:"واتساب: اشتراك أو استفسار",forgot:"نسيت كلمة السر؟",sent:"أرسلنا رابط الاسترجاع إلى بريدك",needmail:"اكتب بريدك أولاً",newpw:"كلمة السر الجديدة",savepw:"حفظ كلمة السر",saved:"تم تغيير كلمة السر",month:"اشتراك شهري",year:"اشتراك سنوي",paypal:"ادفع عبر PayPal",done:"دفعت، أرسل التأكيد",note:"بعد الدفع أرسل التأكيد مع لقطة الشاشة، ويتم تفعيل محلك يدوياً.",email:"البريد الإلكتروني",pw:"كلمة السر (6 أحرف على الأقل)",login:"دخول",signup:"إنشاء حساب",out:"خروج",front:"صورة واجهة المحل",inside:"صورة ثانية (الطاولات أو السلع)",active:"محلك ظاهر حتى",expired:"انتهى اشتراكك ومحلك مخفي. اشترك ليظهر من جديد.",none:"لا توجد محلات بعد",wait:"المرجو الانتظار…",fail:"تعذر الأمر. تحقق من الاتصال والمعلومات (قد يكون الرقم مسجلاً من قبل)",title:"سوق الحومة",tag:"اطلب من محلات حومتك عبر واتساب، بلا عمولة",client:"زبون: أريد أن أطلب",shop:"صاحب محل",driver:"صاحب توصيل",sub:"اشتراك المحلات",back:"رجوع",name:"الاسم",phone:"رقم واتساب",cat:"صنف المحل",cats:["سناك","مقهى","مطعم","بقالة"],prods:"السلع: كل سطر هكذا (طاكوس = 30)",save:"حفظ المحل ونشره",copy:"نسخ رابط المحل",copied:"تم النسخ",noshop:"افتح رابط المحل الذي أرسله لك صاحبه لتطلب منه.",mine:"معاينة محلي",way:"طريقة الاستلام",pick:"استلام من المحل",del:"توصيل",addr:"العنوان",order:"إرسال الطلب",total:"المجموع",bad:"أكمل الاسم ورقماً صحيحاً وسلعة واحدة على الأقل",empty:"اختر سلعة واحدة على الأقل",zone:"الحي الذي تعمل فيه",join:"تسجيل كموصل",trial:"الشهر الأول مجاني",m:"درهم في الشهر",y:"درهم في السنة",ask:"اشترك عبر واتساب",pay:"الدفع",by:"صاحب التطبيق"},
+fr:{contact:"WhatsApp : abonnement ou question",forgot:"Mot de passe oublié ?",sent:"Lien de réinitialisation envoyé par e-mail",needmail:"Saisissez d’abord votre e-mail",newpw:"Nouveau mot de passe",savepw:"Enregistrer",saved:"Mot de passe modifié",month:"Abonnement mensuel",year:"Abonnement annuel",paypal:"Payer avec PayPal",done:"J’ai payé, confirmer",note:"Après paiement, envoyez la confirmation avec une capture. L’activation est manuelle.",email:"E-mail",pw:"Mot de passe (6 caractères min.)",login:"Se connecter",signup:"Créer un compte",out:"Se déconnecter",front:"Photo de la façade",inside:"Deuxième photo (tables ou produits)",active:"Commerce visible jusqu’au",expired:"Abonnement expiré, commerce masqué. Abonnez-vous pour réapparaître.",none:"Aucun commerce pour le moment",wait:"Patientez…",fail:"Échec. Vérifiez la connexion et les informations (numéro peut-être déjà inscrit)",title:"Souk El Houma",tag:"Commandez chez les commerces du quartier via WhatsApp, sans commission",client:"Client : je veux commander",shop:"Commerçant",driver:"Livreur",sub:"Abonnement commerces",back:"Retour",name:"Nom",phone:"Numéro WhatsApp",cat:"Type de commerce",cats:["Snack","Café","Restaurant","Épicerie"],prods:"Produits : un par ligne (Tacos = 30)",save:"Enregistrer et publier",copy:"Copier le lien du commerce",copied:"Copié",noshop:"Ouvrez le lien envoyé par le commerçant pour commander.",mine:"Voir mon commerce",way:"Mode de réception",pick:"Retrait sur place",del:"Livraison",addr:"Adresse",order:"Envoyer la commande",total:"Total",bad:"Saisissez un nom, un numéro valide et au moins un produit",empty:"Choisissez au moins un produit",zone:"Votre quartier",join:"S’inscrire comme livreur",trial:"Premier mois gratuit",m:"DH par mois",y:"DH par an",ask:"S’abonner via WhatsApp",pay:"Paiement",by:"Éditeur"},
+en:{contact:"WhatsApp: subscribe or ask",forgot:"Forgot password?",sent:"Reset link sent to your email",needmail:"Enter your email first",newpw:"New password",savepw:"Save password",saved:"Password changed",month:"Monthly plan",year:"Yearly plan",paypal:"Pay with PayPal",done:"I paid, send confirmation",note:"After paying, send the confirmation with a screenshot. Activation is manual.",email:"Email",pw:"Password (6+ characters)",login:"Log in",signup:"Create account",out:"Log out",front:"Storefront photo",inside:"Second photo (tables or products)",active:"Shop visible until",expired:"Subscription expired, shop hidden. Subscribe to show it again.",none:"No shops yet",wait:"Please wait…",fail:"That failed. Check your connection and details (the number may already be registered)",title:"Souk El Houma",tag:"Order from neighbourhood shops on WhatsApp, with no commission",client:"Customer: I want to order",shop:"Shop owner",driver:"Delivery driver",sub:"Shop subscription",back:"Back",name:"Name",phone:"WhatsApp number",cat:"Shop type",cats:["Snack bar","Café","Restaurant","Grocery"],prods:"Products: one per line (Tacos = 30)",save:"Save and publish",copy:"Copy shop link",copied:"Copied",noshop:"Open the link the shop owner sent you to order.",mine:"Preview my shop",way:"How to receive",pick:"Pick up",del:"Delivery",addr:"Address",order:"Send order",total:"Total",bad:"Enter a name, a valid number and at least one product",empty:"Choose at least one product",zone:"Your neighbourhood",join:"Register as a driver",trial:"First month free",m:"DH per month",y:"DH per year",ask:"Subscribe on WhatsApp",pay:"Payment",by:"App owner"}
 };
 let lang="ar",view="home",shared=null,shops=[],me=null,mine=null;
 const db=window.supabase&&CONFIG.url.indexOf("XXXX")<0?window.supabase.createClient(CONFIG.url,CONFIG.key):null;
+if(db)db.auth.onAuthStateChange(e=>{if(e=="PASSWORD_RECOVERY"){view="newpw";setTimeout(render)}});
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const tel=p=>String(p).replace(/\D/g,"").replace(/^0/,"212");
@@ -69,6 +71,18 @@ async function go(v){
   }
   if(view==v)render();
 }
+async function forgot(){
+  const t=T[lang],email=$("e").value.trim();
+  if(!email)return alert(t.needmail);
+  const r=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+  alert(r.error?t.fail:t.sent);
+}
+async function savePw(){
+  const r=await db.auth.updateUser({password:$("np").value});
+  if(r.error)return alert(T[lang].fail);
+  alert(T[lang].saved);go("shop");
+}
+let plan="";
 function openShop(k){shared=shops[k];go("client")}
 async function auth(isNew){
   if(!db)return alert(T[lang].fail);
@@ -117,7 +131,7 @@ function render(){
   if(view=="home")h=`<button class="go" onclick="go('list')">🛍️ ${t.client}</button><button onclick="go('shop')">🏪 ${t.shop}</button><button onclick="go('driver')">🛵 ${t.driver}</button><button onclick="go('sub')">⭐ ${t.sub}</button>`;
   if(view=="list")h=(shops.length?shops.map((s,k)=>`<h2>${esc(s.name)}</h2><p>${t.cats[s.cat]||""}</p>${photos(s)}<button class="go" onclick="openShop(${k})">${t.client}</button>`).join(""):`<p>${t.none}</p>`)+back;
   if(view=="shop"){
-    if(!me)h=`<p>${t.trial}</p>`+field("e",t.email)+`<label>${t.pw}<input id="pw" type="password"></label><button class="go" onclick="auth(true)">${t.signup}</button><button onclick="auth(false)">${t.login}</button>`+back;
+    if(!me)h=`<p>${t.trial}</p>`+field("e",t.email)+`<label>${t.pw}<input id="pw" type="password"></label><button class="go" onclick="auth(true)">${t.signup}</button><button onclick="auth(false)">${t.login}</button><button onclick="forgot()">${t.forgot}</button>`+back;
     else{
       const s=mine||{items:[]},end=new Date(s.paid_until),ok=end>new Date();
       h=(mine?`<p><b>${ok?t.active+" "+end.toLocaleDateString("fr-MA"):t.expired}</b></p>${photos(s)}`:`<p>${t.trial}</p>`)+
@@ -136,8 +150,17 @@ function render(){
     `<button class="go" onclick="order()">${t.order}</button>`+back;
   }
   if(view=="driver")h=field("n",t.name)+field("z",t.zone)+`<button class="go" onclick="wa(CONFIG.whatsapp,'${T.ar.driver}: '+$('n').value+' - '+$('z').value)">${t.join}</button>`+back;
-  if(view=="sub")h=`<h2>${t.trial}</h2>`+[[CONFIG.month,t.m],[CONFIG.year,t.y]].map(([p,u])=>`<button class="go" onclick="wa(CONFIG.whatsapp,'${T.ar.sub}: ${p} ${u} - '+(me?me.email:''))">${p} ${u}<br>${t.ask}</button>`).join("")+`<p>${t.pay}: ${esc(CONFIG.payment)}</p>`+back;
-  $("app").innerHTML=h+`<p><small>${t.by}: ${esc(CONFIG.owner)}</small></p>`;
+  if(view=="newpw")h=`<label>${t.newpw}<input id="np" type="password"></label><button class="go" onclick="savePw()">${t.savepw}</button>`+back;
+  if(view=="sub"){
+    const P={m:[t.month,CONFIG.month,t.m,CONFIG.usdMonth],y:[t.year,CONFIG.year,t.y,CONFIG.usdYear]};
+    h=`<p>${t.trial}</p>`+Object.keys(P).map(k=>`<button class="${plan==k?"go":""}" onclick="plan='${k}';render()">${P[k][0]}</button>`).join("");
+    if(P[plan]){
+      const [n,dh,u,usd]=P[plan];
+      h+=`<h2>${dh} ${u} (≈ $${usd})</h2><a class="btn go" target="_blank" rel="noopener" href="${CONFIG.paypal}/${usd}USD">${t.paypal}: $${usd}</a><button onclick="wa(CONFIG.whatsapp,'${T.ar.sub}: ${n} $${usd} - '+(mine?mine.name+' '+mine.phone:''))">${t.done}</button><p>${t.note}</p>`;
+    }
+    h+=back;
+  }
+  $("app").innerHTML=h+`<a class="btn" style="background:#128c4a;color:#fff" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.whatsapp}">${t.contact}</a><p><small>${t.by}: ${esc(CONFIG.owner)}</small></p>`;
 }
 function order(){
   const t=T[lang];let total=0;const lines=[];

@@ -1,127 +1,151 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>تطبيق المحلات</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سوق الحومة | Souk El Houma</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;900&display=swap" rel="stylesheet">
 <style>
-body{font-family:sans-serif;background:#f4f4f4;margin:0;padding:16px;color:#222}
-.card{background:#fff;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #0001}
-button{background:#111;color:#fff;border:0;border-radius:10px;padding:13px 18px;font-size:16px;width:100%;margin:6px 0;cursor:pointer}
-button.alt{background:#e8e8e8;color:#111}
-input,select{width:100%;padding:11px;margin:5px 0;border:1px solid #ccc;border-radius:9px;font-size:16px;box-sizing:border-box}
-.row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #eee}
-.row .name{flex:1}.row input[type=number]{width:85px}.row input[type=checkbox]{width:22px;height:22px}
-.off{opacity:.45}.badge{background:#c0392b;color:#fff;border-radius:8px;padding:2px 8px;font-size:13px}
-img.photo{width:100%;height:180px;object-fit:cover;border-radius:12px}
-.hidden{display:none}h2{margin:6px 0}.total{font-size:20px;font-weight:bold;text-align:center}
+:root{--bg:#fbfcff;--card:#fff;--ink:#171a3a;--blue:#2b3aa8;--sun:#f5b301;--line:#d9ddf0;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#10122a;--card:#1a1d3d;--ink:#eef0ff;--line:#353a68}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Cairo,system-ui,sans-serif}
+header{background:var(--blue);color:#fff;padding:14px 16px 26px;border-bottom:10px solid var(--sun)}
+header div,main{max-width:560px;margin:auto}
+h1{margin:14px 0 0;font-size:2.3rem;font-weight:900;line-height:1.3}
+header p{margin:4px 0 0}
+main{padding:16px}
+button,.btn,input,select,textarea{font:inherit;width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin:6px 0}
+button,.btn{cursor:pointer;font-weight:600;display:block;text-align:center;text-decoration:none}
+.go{background:var(--sun);border-color:var(--sun);color:#171a3a}
+#langs{display:flex;gap:6px}
+#langs button{width:auto;padding:2px 14px;margin:0}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:6px 0}
+.item input{width:80px}
+img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+label{display:block;margin-top:8px}
 </style>
 </head>
 <body>
-
-<div id="home" class="card">
-<h2>من أنت؟</h2>
-<button onclick="show('customer')">🛍️ زبون، أريد أن أطلب</button>
-<button onclick="show('owner')">🏪 صاحب محل</button>
-<button onclick="show('delivery')">🛵 صاحب توصيل</button>
-</div>
-
-<div id="owner" class="card hidden">
-<h2>تسجيل صاحب المحل</h2>
-<input id="oName" placeholder="اسمك">
-<input id="oPhone" placeholder="رقم واتساب المحل، مثال 212711366556">
-<input id="shopName" placeholder="اسم المحل">
-<input id="shopAddr" placeholder="العنوان أو الحي">
-<label>صنف المحل</label>
-<select id="shopType" onchange="buildMenu()">
-<option value="snack">سناك</option><option value="cafe">مقهى</option>
-<option value="restaurant">مطعم</option><option value="grocery">بقالة</option>
-</select>
-<label>صورة المحل الأولى</label><input type="file" accept="image/*" onchange="readPhoto(this,0)">
-<label>صورة المحل الثانية</label><input type="file" accept="image/*" onchange="readPhoto(this,1)">
-<h3>اختر ما تبيعه واكتب ثمنك</h3>
-<div id="menuEdit"></div>
-<button onclick="saveShop()">حفظ المحل ونشر صفحتي</button>
-<button class="alt" onclick="show('home')">رجوع</button>
-</div>
-
-<div id="customer" class="card hidden">
-<div id="shopView"></div>
-<div id="cartView"></div>
-<label>طريقة الاستلام</label>
-<select id="deliverMode"><option value="استلام من المحل">استلام من المحل</option><option value="توصيل">توصيل</option></select>
-<input id="custAddr" placeholder="حيك أو عنوانك إن اخترت التوصيل">
-<button onclick="sendOrder()">إرسال الطلب</button>
-<button class="alt" onclick="show('home')">رجوع</button>
-</div>
-
-<div id="delivery" class="card hidden">
-<h2>تسجيل صاحب التوصيل</h2>
-<input id="dName" placeholder="اسمك">
-<input id="dPhone" placeholder="رقم هاتفك">
-<button onclick="saveDriver()">تسجيل وعرض الطلبات</button>
-<div id="ordersView"></div>
-<button class="alt" onclick="show('home')">رجوع</button>
-</div>
-
+<header><div><nav id="langs"></nav><h1 id="title"></h1><p id="tag"></p></div></header>
+<main id="app"></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
-const PRESETS={
-snack:["طاكوس دجاج","طاكوس لحم مفروم","بيتزا صغيرة","بيتزا كبيرة","سندويش دجاج","بانيني","بطاطس مقلية","عصير برتقال","عصير أفوكادو","مشروب غازي"],
-cafe:["قهوة سوداء","قهوة بالحليب","كابتشينو","شاي مغربي","عصير برتقال","عصير أفوكادو","كرواسون","كيك","ماء معدني"],
-restaurant:["طاجين دجاج","طاجين لحم","كسكس","مشويات مشكلة","سلطة مغربية","حريرة","عصير برتقال","مشروب غازي"],
-grocery:["خبز","حليب","بيض","جبن","زيت","سكر","قهوة","ماء معدني","مشروب غازي"]};
-let photos=["shop1.jpg","shop2.jpg"], cart={};
-function show(id){["home","owner","customer","delivery"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id));
-if(id==="customer")renderShop(); if(id==="delivery")renderOrders();}
-function buildMenu(){const items=PRESETS[document.getElementById("shopType").value];
-document.getElementById("menuEdit").innerHTML=items.map((n,i)=>
-`<div class="row"><input type="checkbox" id="sell${i}" checked>
-<span class="name">${n}</span>
-<input type="number" id="price${i}" placeholder="الثمن">
-<label><input type="checkbox" id="avail${i}" checked> متوفر</label></div>`).join("");}
-function readPhoto(input,i){const f=input.files[0];if(!f)return;const r=new FileReader();
-r.onload=e=>photos[i]=e.target.result;r.readAsDataURL(f);}
-function saveShop(){const type=document.getElementById("shopType").value;
-const menu=PRESETS[type].map((n,i)=>({name:n,sell:document.getElementById("sell"+i).checked,
-price:+document.getElementById("price"+i).value||0,avail:document.getElementById("avail"+i).checked}))
-.filter(x=>x.sell&&x.price>0);
-if(!menu.length)return alert("اختر صنفًا واحدًا على الأقل واكتب ثمنه");
-const shop={owner:document.getElementById("oName").value,phone:document.getElementById("oPhone").value.replace(/\D/g,""),
-name:document.getElementById("shopName").value||"محلي",addr:document.getElementById("shopAddr").value,type,menu,photos};
-try{localStorage.setItem("shop",JSON.stringify(shop))}catch(e){localStorage.setItem("shop",JSON.stringify({...shop,photos:["",""]}))}
-alert("تم حفظ محلك. الآن ادخل كباب زبون وسترى صفحتك");show("customer");}
-function getShop(){return JSON.parse(localStorage.getItem("shop")||"null")}
-function renderShop(){const s=getShop(),v=document.getElementById("shopView");cart={};
-if(!s){v.innerHTML="<h2>لا يوجد محل مسجل بعد</h2><p>ادخل أولًا كباب صاحب محل وسجل محلك.</p>";return}
-v.innerHTML=(s.photos[0]?`<img class="photo" src="${s.photos[0]}">`:"")+
-`<h2>${s.name}</h2><p>${s.addr}</p>`+s.menu.map((m,i)=>
-`<div class="row ${m.avail?"":"off"}"><span class="name">${m.name} ${m.avail?"":'<span class="badge">غير متوفر الآن</span>'}</span>
-<b>${m.price} درهم</b>${m.avail?`<button style="width:auto" onclick="add(${i})">+</button><span id="q${i}">0</span>`:""}</div>`).join("");
-renderCart();}
-function add(i){cart[i]=(cart[i]||0)+1;document.getElementById("q"+i).textContent=cart[i];renderCart();}
-function renderCart(){const s=getShop();if(!s)return;let total=0,lines=[];
-Object.keys(cart).forEach(i=>{const m=s.menu[i];total+=m.price*cart[i];lines.push(`${m.name} x${cart[i]} = ${m.price*cart[i]} درهم`)});
-document.getElementById("cartView").innerHTML=lines.length?
-`<div class="card">${lines.join("<br>")}<div class="total">المجموع: ${total} درهم</div></div>`:"";
-window._order={lines,total};}
-function sendOrder(){const s=getShop();if(!s||!window._order.lines.length)return alert("اختر صنفًا أولًا");
-const mode=document.getElementById("deliverMode").value,addr=document.getElementById("custAddr").value;
-const text=`طلب جديد من ${s.name}:\n${window._order.lines.join("\n")}\nالمجموع: ${window._order.total} درهم\n${mode}${addr?" - "+addr:""}`;
-if(mode==="توصيل"){const orders=JSON.parse(localStorage.getItem("orders")||"[]");
-orders.push({shop:s.name,total:window._order.total,addr,status:"ينتظر موصلًا"});
-localStorage.setItem("orders",JSON.stringify(orders));}
-window.open("https://wa.me/"+s.phone+"?text="+encodeURIComponent(text),"_blank");}
-function saveDriver(){localStorage.setItem("driver",JSON.stringify({name:document.getElementById("dName").value,phone:document.getElementById("dPhone").value}));renderOrders();}
-function renderOrders(){const orders=JSON.parse(localStorage.getItem("orders")||"[]");
-document.getElementById("ordersView").innerHTML=orders.length?orders.map((o,i)=>
-`<div class="card"><b>${o.shop}</b><br>المجموع: ${o.total} درهم<br>الحي: ${o.addr||"-"}<br>الحالة: ${o.status}
-${o.status==="ينتظر موصلًا"?`<button onclick="takeOrder(${i})">أنا آخذه</button>`:""}</div>`).join("")
-:"<p>لا توجد طلبات توصيل الآن.</p>";}
-function takeOrder(i){const orders=JSON.parse(localStorage.getItem("orders")||"[]");
-const d=JSON.parse(localStorage.getItem("driver")||"{}");
-orders[i].status="مع الموصل "+(d.name||"")+" "+(d.phone||"");
-localStorage.setItem("orders",JSON.stringify(orders));renderOrders();}
-buildMenu();
+/* ===== ضع معلوماتك هنا ===== */
+const CONFIG={
+  owner:"ضع اسمك هنا",
+  whatsapp:"212600000000",          // رقمك بصيغة 212
+  payment:"ضع هنا طريقة الدفع (RIB أو غيرها)",
+  month:49, year:490,
+  url:"https://gbtcqsqwmocffbiofxrn.supabase.co",   // من Supabase
+  key:"sb_publishable_44Mx4UKkK_tAO15HtrNQQQ_HAtq1Ifn"
+};
+/* =========================== */
+const T={
+ar:{email:"البريد الإلكتروني",pw:"كلمة السر (6 أحرف على الأقل)",login:"دخول",signup:"إنشاء حساب",out:"خروج",front:"صورة واجهة المحل",inside:"صورة ثانية (الطاولات أو السلع)",active:"محلك ظاهر حتى",expired:"انتهى اشتراكك ومحلك مخفي. اشترك ليظهر من جديد.",none:"لا توجد محلات بعد",wait:"المرجو الانتظار…",fail:"تعذر الأمر. تحقق من الاتصال والمعلومات (قد يكون الرقم مسجلاً من قبل)",title:"سوق الحومة",tag:"اطلب من محلات حومتك عبر واتساب، بلا عمولة",client:"زبون: أريد أن أطلب",shop:"صاحب محل",driver:"صاحب توصيل",sub:"اشتراك المحلات",back:"رجوع",name:"الاسم",phone:"رقم واتساب",cat:"صنف المحل",cats:["سناك","مقهى","مطعم","بقالة"],prods:"السلع: كل سطر هكذا (طاكوس = 30)",save:"حفظ المحل ونشره",copy:"نسخ رابط المحل",copied:"تم النسخ",noshop:"افتح رابط المحل الذي أرسله لك صاحبه لتطلب منه.",mine:"معاينة محلي",way:"طريقة الاستلام",pick:"استلام من المحل",del:"توصيل",addr:"العنوان",order:"إرسال الطلب",total:"المجموع",bad:"أكمل الاسم ورقماً صحيحاً وسلعة واحدة على الأقل",empty:"اختر سلعة واحدة على الأقل",zone:"الحي الذي تعمل فيه",join:"تسجيل كموصل",trial:"الشهر الأول مجاني",m:"درهم في الشهر",y:"درهم في السنة",ask:"اشترك عبر واتساب",pay:"الدفع",by:"صاحب التطبيق"},
+fr:{email:"E-mail",pw:"Mot de passe (6 caractères min.)",login:"Se connecter",signup:"Créer un compte",out:"Se déconnecter",front:"Photo de la façade",inside:"Deuxième photo (tables ou produits)",active:"Commerce visible jusqu’au",expired:"Abonnement expiré, commerce masqué. Abonnez-vous pour réapparaître.",none:"Aucun commerce pour le moment",wait:"Patientez…",fail:"Échec. Vérifiez la connexion et les informations (numéro peut-être déjà inscrit)",title:"Souk El Houma",tag:"Commandez chez les commerces du quartier via WhatsApp, sans commission",client:"Client : je veux commander",shop:"Commerçant",driver:"Livreur",sub:"Abonnement commerces",back:"Retour",name:"Nom",phone:"Numéro WhatsApp",cat:"Type de commerce",cats:["Snack","Café","Restaurant","Épicerie"],prods:"Produits : un par ligne (Tacos = 30)",save:"Enregistrer et publier",copy:"Copier le lien du commerce",copied:"Copié",noshop:"Ouvrez le lien envoyé par le commerçant pour commander.",mine:"Voir mon commerce",way:"Mode de réception",pick:"Retrait sur place",del:"Livraison",addr:"Adresse",order:"Envoyer la commande",total:"Total",bad:"Saisissez un nom, un numéro valide et au moins un produit",empty:"Choisissez au moins un produit",zone:"Votre quartier",join:"S’inscrire comme livreur",trial:"Premier mois gratuit",m:"DH par mois",y:"DH par an",ask:"S’abonner via WhatsApp",pay:"Paiement",by:"Éditeur"},
+en:{email:"Email",pw:"Password (6+ characters)",login:"Log in",signup:"Create account",out:"Log out",front:"Storefront photo",inside:"Second photo (tables or products)",active:"Shop visible until",expired:"Subscription expired, shop hidden. Subscribe to show it again.",none:"No shops yet",wait:"Please wait…",fail:"That failed. Check your connection and details (the number may already be registered)",title:"Souk El Houma",tag:"Order from neighbourhood shops on WhatsApp, with no commission",client:"Customer: I want to order",shop:"Shop owner",driver:"Delivery driver",sub:"Shop subscription",back:"Back",name:"Name",phone:"WhatsApp number",cat:"Shop type",cats:["Snack bar","Café","Restaurant","Grocery"],prods:"Products: one per line (Tacos = 30)",save:"Save and publish",copy:"Copy shop link",copied:"Copied",noshop:"Open the link the shop owner sent you to order.",mine:"Preview my shop",way:"How to receive",pick:"Pick up",del:"Delivery",addr:"Address",order:"Send order",total:"Total",bad:"Enter a name, a valid number and at least one product",empty:"Choose at least one product",zone:"Your neighbourhood",join:"Register as a driver",trial:"First month free",m:"DH per month",y:"DH per year",ask:"Subscribe on WhatsApp",pay:"Payment",by:"App owner"}
+};
+let lang="ar",view="home",shared=null,shops=[],me=null,mine=null;
+const db=window.supabase&&CONFIG.url.indexOf("XXXX")<0?window.supabase.createClient(CONFIG.url,CONFIG.key):null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const tel=p=>String(p).replace(/\D/g,"").replace(/^0/,"212");
+const wa=(p,m)=>location.href="https://wa.me/"+tel(p)+"?text="+encodeURIComponent(m);
+try{lang=localStorage.getItem("lang")||"ar"}catch(e){}
+function setLang(l){lang=l;try{localStorage.setItem("lang",l)}catch(e){}render()}
+async function go(v){
+  view=v;render();
+  if(!db)return;
+  if(v=="list"){
+    const r=await db.from("shops").select("*").gt("paid_until",new Date().toISOString()).order("name");
+    if(r.error)return alert(T[lang].fail);
+    shops=r.data;
+  }
+  if(v=="shop"){
+    me=(await db.auth.getSession()).data.session?.user||null;
+    mine=me?(await db.from("shops").select("*").eq("owner",me.id).maybeSingle()).data:null;
+  }
+  if(view==v)render();
+}
+function openShop(k){shared=shops[k];go("client")}
+async function auth(isNew){
+  if(!db)return alert(T[lang].fail);
+  const c={email:$("e").value.trim(),password:$("pw").value};
+  const r=isNew?await db.auth.signUp(c):await db.auth.signInWithPassword(c);
+  if(r.error)return alert(T[lang].fail);
+  go("shop");
+}
+async function logout(){await db.auth.signOut();go("shop")}
+async function upload(id,old){
+  const f=$(id).files[0];
+  if(!f)return old;
+  const img=await createImageBitmap(f),k=Math.min(1,1000/Math.max(img.width,img.height));
+  const c=document.createElement("canvas");c.width=img.width*k;c.height=img.height*k;
+  c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+  const blob=await new Promise(ok=>c.toBlob(ok,"image/jpeg",.75));
+  const path=me.id+"/"+id+Date.now()+".jpg";
+  const r=await db.storage.from("photos").upload(path,blob,{contentType:"image/jpeg"});
+  if(r.error)throw r.error;
+  return db.storage.from("photos").getPublicUrl(path).data.publicUrl;
+}
+async function saveShop(btn){
+  const t=T[lang];
+  const items=$("l").value.split("\n").map(x=>x.split("=").map(y=>y.trim())).filter(x=>x[0]&&+x[1]>0).map(x=>[x[0],+x[1]]);
+  const s={name:$("n").value.trim(),phone:tel($("p").value),cat:+$("c").value,items};
+  if(!s.name||s.phone.length!=12||!items.length||!($("f1").files[0]||mine)||!($("f2").files[0]||mine))return alert(t.bad);
+  btn.disabled=true;btn.textContent=t.wait;
+  try{
+    s.front_url=await upload("f1",mine?.front_url);
+    s.inside_url=await upload("f2",mine?.inside_url);
+    const r=mine?await db.from("shops").update(s).eq("owner",me.id):await db.from("shops").insert(s);
+    if(r.error)throw r.error;
+    go("shop");
+  }catch(e){alert(t.fail);btn.disabled=false;btn.textContent=t.save}
+}
+const photos=s=>`<div class="two"><img src="${esc(s.front_url)}" alt=""><img src="${esc(s.inside_url)}" alt=""></div>`;
+function render(){
+  const t=T[lang];
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang=="ar"?"rtl":"ltr";
+  $("title").textContent=t.title;$("tag").textContent=t.tag;
+  $("langs").innerHTML=[["ar","العربية"],["fr","Français"],["en","English"]].map(([k,n])=>`<button onclick="setLang('${k}')">${n}</button>`).join("");
+  const back=`<button onclick="go('home')">${t.back}</button>`;
+  const field=(id,l,v="")=>`<label>${l}<input id="${id}" value="${esc(v)}"></label>`;
+  let h="";
+  if(view=="home")h=`<button class="go" onclick="go('list')">🛍️ ${t.client}</button><button onclick="go('shop')">🏪 ${t.shop}</button><button onclick="go('driver')">🛵 ${t.driver}</button><button onclick="go('sub')">⭐ ${t.sub}</button>`;
+  if(view=="list")h=(shops.length?shops.map((s,k)=>`<h2>${esc(s.name)}</h2><p>${t.cats[s.cat]||""}</p>${photos(s)}<button class="go" onclick="openShop(${k})">${t.client}</button>`).join(""):`<p>${t.none}</p>`)+back;
+  if(view=="shop"){
+    if(!me)h=`<p>${t.trial}</p>`+field("e",t.email)+`<label>${t.pw}<input id="pw" type="password"></label><button class="go" onclick="auth(true)">${t.signup}</button><button onclick="auth(false)">${t.login}</button>`+back;
+    else{
+      const s=mine||{items:[]},end=new Date(s.paid_until),ok=end>new Date();
+      h=(mine?`<p><b>${ok?t.active+" "+end.toLocaleDateString("fr-MA"):t.expired}</b></p>${photos(s)}`:`<p>${t.trial}</p>`)+
+      field("n",t.name,s.name)+field("p",t.phone,s.phone)+
+      `<label>${t.cat}<select id="c">${t.cats.map((c,i)=>`<option value="${i}" ${s.cat==i?"selected":""}>${c}</option>`).join("")}</select></label>
+      <label>${t.prods}<textarea id="l" rows="6">${esc(s.items.map(i=>i[0]+" = "+i[1]).join("\n"))}</textarea></label>
+      <label>${t.front}<input id="f1" type="file" accept="image/*"></label><label>${t.inside}<input id="f2" type="file" accept="image/*"></label>
+      <button class="go" onclick="saveShop(this)">${t.save}</button><button onclick="go('sub')">⭐ ${t.sub}</button><button onclick="logout()">${t.out}</button>`+back;
+    }
+  }
+  if(view=="client"){
+    const s=shared;
+    h=`<h2>${esc(s.name)}</h2>${photos(s)}`+
+    s.items.map((i,k)=>`<div class="item"><span>${esc(i[0])}: ${Number(i[1])} DH</span><input type="number" min="0" value="0" id="q${k}"></div>`).join("")+
+    field("cn",t.name)+`<label>${t.way}<select id="w"><option>${t.pick}</option><option>${t.del}</option></select></label>`+field("a",t.addr)+
+    `<button class="go" onclick="order()">${t.order}</button>`+back;
+  }
+  if(view=="driver")h=field("n",t.name)+field("z",t.zone)+`<button class="go" onclick="wa(CONFIG.whatsapp,'${T.ar.driver}: '+$('n').value+' - '+$('z').value)">${t.join}</button>`+back;
+  if(view=="sub")h=`<h2>${t.trial}</h2>`+[[CONFIG.month,t.m],[CONFIG.year,t.y]].map(([p,u])=>`<button class="go" onclick="wa(CONFIG.whatsapp,'${T.ar.sub}: ${p} ${u} - '+(me?me.email:''))">${p} ${u}<br>${t.ask}</button>`).join("")+`<p>${t.pay}: ${esc(CONFIG.payment)}</p>`+back;
+  $("app").innerHTML=h+`<p><small>${t.by}: ${esc(CONFIG.owner)}</small></p>`;
+}
+function order(){
+  const t=T[lang];let total=0;const lines=[];
+  shared.items.forEach((i,k)=>{const q=+$("q"+k).value;if(q>0){total+=q*i[1];lines.push(q+" × "+i[0])}});
+  if(!lines.length)return alert(t.empty);
+  wa(shared.phone,[...lines,t.total+": "+total+" DH",$("cn").value,$("w").value,$("a").value].filter(Boolean).join("\n"));
+}
+render();
 </script>
 </body>
 </html>
